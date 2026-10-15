@@ -25,7 +25,7 @@ Portfolio content is split into two MDX directories:
 Work and project MDX files have distinct frontmatter types defined in `app/portfolio/utils.ts`:
 
 - **Work** (`WorkMetadata`): `title`, `summary`, `color`, `order`, `role`, `years`, `logo`, `link?`, `hidden?`, `gradientColors?`
-- **Projects** (`ProjectMetadata`): `title`, `summary`, `color`, `date`, `link`, `heroImage?`, `previewImage?`, `heroBackground?`, `hidden?`, `gradientColors?`
+- **Projects** (`ProjectMetadata`): `title`, `summary`, `color`, `date`, `link`, `category` (`'projects' | 'portfolio' | 'writing'`), `heroImage?`, `previewImage?`, `heroBackground?`, `hidden?`, `gradientColors?`
 
 Parsing lives in `app/portfolio/utils.ts` (`getWorkPosts()` and `getProjectPosts()`), which reads files from disk at build time. Project dates use `YYYY-MM-DD` format internally but only the year is displayed. MDX is rendered with `next-mdx-remote`.
 
@@ -35,10 +35,10 @@ Only work posts get individual pages, statically generated via `generateStaticPa
 
 - `app/layout.tsx` — Root layout with fonts (Instrument Sans/Serif), metadata, analytics
 - `app/providers.tsx` — Client-side ThemeProvider wrapper (next-themes, selector-based dark mode)
-- `app/components/mdx.tsx` — Custom MDX components with sugar-high syntax highlighting
+- `app/components/mdx.tsx` — Custom MDX components
 - `app/components/posts.tsx` — Portfolio card grid with work/projects sections and staggered two-column layout
 - `app/og/route.tsx` — Dynamic Open Graph image generation endpoint
-- `app/global.css` — Prose styles, code highlighting colors, dark mode CSS variables
+- `app/global.css` — Prose styles, code-block styles, dark mode CSS variables
 
 ### Styling
 

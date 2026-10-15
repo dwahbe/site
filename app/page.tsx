@@ -20,14 +20,14 @@ export default function Page() {
           <Badge />
           <p className="font-medium mt-2 mb-4 text-pretty">
             My work sits at the intersection of design, communications, and
-            climate. I lead communications at{' '}
+            climate. I'm currently an{' '}
             <a
-              href="https://www.campusclimatenetwork.org/"
+              href="https://onpurpose.org"
               className="underline underline-offset-2 hover:text-[#1e4d18]/80 dark:hover:text-[#3E9B91]"
             >
-              Campus&nbsp;Climate&nbsp;Network
-            </a>
-            .
+              On&nbsp;Purpose
+            </a>{' '}
+            Associate.
           </p>
           <p className="font-medium mb-6">Based in London, UK.</p>
         </div>
@@ -65,7 +65,15 @@ export default function Page() {
         <div className="grid gap-6 md:gap-6 p-2 text-dark text-pretty font-mono-slabs weight-book">
           <p>
             I'm Dylan (he/him), a product designer and communicator from
-            Seattle. Today, I live in London and work as Communications Lead at{' '}
+            Seattle. Today, I live in London, where I'm an{' '}
+            <a
+              href="https://onpurpose.org"
+              className="underline underline-offset-2 hover:text-[#1e4d18]/80 dark:hover:text-[#3E9B91]"
+            >
+              On Purpose
+            </a>{' '}
+            Associate with placements at Change Please and Bridges Impact
+            Foundation. I'm also a Key Advisor at{' '}
             <a
               href="https://campusclimatenetwork.org"
               className="underline underline-offset-2 hover:text-[#1e4d18]/80 dark:hover:text-[#3E9B91]"
@@ -98,13 +106,12 @@ export default function Page() {
             that is private and runs on device.
           </p>
           <p>
-            Before London, I worked at The Hack&nbsp;Foundation's fiscal
-            sponsorship program as a product manager and account manager,
-            helping young organizers and founders launch nonprofits, then spent
-            the latter half of 2025 in Mexico City studying at Universidad
-            Nacional Autónoma de México (UNAM). I care about creating tools that
-            enrich people's lives and support communities working toward
-            justice.
+            Before London, I worked at Hack&nbsp;Club's fiscal sponsorship
+            program as a product manager and account manager, helping young
+            organizers and founders launch nonprofits, then spent the latter
+            half of 2025 in Mexico City studying at Universidad Nacional
+            Autónoma de México (UNAM). I care about creating tools that enrich
+            people's lives and support communities working toward justice.
           </p>
           <p>
             I got into politics in high school—joining protests, volunteering on
