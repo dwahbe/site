@@ -5,7 +5,7 @@
   },
   "scripts": {
     "dev": "next dev",
-    "build": "node scripts/tmp-check.mjs && tsc --version && eslint app/ && echo CHECK lint passed && next build && tsc --noEmit && echo CHECK tsc passed",
+    "build": "next build",
     "start": "next start",
     "format": "prettier --write .",
     "lint": "eslint app/"
