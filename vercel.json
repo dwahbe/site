@@ -1,0 +1,3 @@
+{
+  "buildCommand": "node -v && node scripts/tmp-check-install.mjs && bun run lint && bun run build"
+}
