@@ -133,7 +133,7 @@ function ProjectCard({
         : {})}
     >
       <div
-        className={`w-full aspect-[16/10] overflow-hidden rounded-t-xl ${
+        className={`w-full aspect-16/10 overflow-hidden rounded-t-xl ${
           post.metadata.heroBackground ? 'p-3' : 'relative'
         }`}
         style={{

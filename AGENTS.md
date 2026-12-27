@@ -43,7 +43,7 @@ Only work posts get individual pages, statically generated via `generateStaticPa
 
 ### Styling
 
-Tailwind CSS with dark mode via `selector` strategy. Custom fonts configured in `tailwind.config.js`. Global prose and code-block styles in `app/global.css`.
+Tailwind CSS v4, configured in `app/global.css` (there is no `tailwind.config.js`): `@theme` sets the custom fonts and `@custom-variant dark` drives dark mode from the `.dark` class. Element defaults such as `h2` belong in `@layer base`, because unlayered CSS overrides utility classes. Global prose and code-block styles in `app/global.css`.
 
 ### Asset Scripts
 
