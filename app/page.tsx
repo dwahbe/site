@@ -131,7 +131,7 @@ export default function Page() {
             <Link
               key={work.slug}
               href={`/portfolio/${work.slug}`}
-              className={`col-span-full grid grid-cols-subgrid items-center py-4 transition-colors hover:text-[var(--team-color)] ${
+              className={`col-span-full grid grid-cols-subgrid items-center py-4 transition-colors hover:text-(--team-color) ${
                 i < workPosts.length - 1
                   ? 'border-b border-neutral-200 dark:border-neutral-700'
                   : ''

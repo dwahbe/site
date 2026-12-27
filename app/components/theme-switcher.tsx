@@ -84,7 +84,7 @@ function ThemeButton({
       type="button"
     >
       {children}
-      <span className="pointer-events-none absolute left-1/2 -translate-x-1/2 bottom-10 z-10 whitespace-nowrap rounded bg-neutral-800 px-2 py-1 text-xs text-white opacity-0 group-hover:opacity-100 transition-opacity">
+      <span className="pointer-events-none absolute left-1/2 -translate-x-1/2 bottom-10 z-10 whitespace-nowrap rounded-sm bg-neutral-800 px-2 py-1 text-xs text-white opacity-0 group-hover:opacity-100 transition-opacity">
         {label}
       </span>
     </button>

@@ -99,7 +99,7 @@ function RichLink({
       href={link}
       target="_blank"
       rel="noopener noreferrer"
-      className="rich-link-content !no-underline !text-inherit flex flex-col overflow-hidden rounded-xl bg-neutral-100 transition-colors hover:bg-neutral-200 dark:hover:bg-neutral-700 dark:bg-neutral-800"
+      className="rich-link-content no-underline! text-inherit! flex flex-col overflow-hidden rounded-xl bg-neutral-100 transition-colors hover:bg-neutral-200 dark:hover:bg-neutral-700 dark:bg-neutral-800"
     >
       <img
         src={image}
@@ -110,16 +110,16 @@ function RichLink({
       />
       <div className="flex items-start justify-between gap-2 rich-link-details leading-snug p-4">
         <div>
-          <strong className="text-md !m-0 font-bold text-neutral-800 dark:text-neutral-200 block">
+          <strong className="text-md m-0! font-bold text-neutral-800 dark:text-neutral-200 block">
             {title}
           </strong>
           {subtitle && (
-            <small className="text-sm dark:text-neutral-400 text-neutral-600 !m-0">
+            <small className="text-sm dark:text-neutral-400 text-neutral-600 m-0!">
               {subtitle}
             </small>
           )}
         </div>
-        <ArrowIcon className="flex-shrink-0" />
+        <ArrowIcon className="shrink-0" />
       </div>
     </a>
   )

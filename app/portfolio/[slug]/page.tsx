@@ -69,7 +69,7 @@ export default async function Blog({ params }) {
         </h1>
         {post.metadata.link ? (
           <a
-            className={`flex items-center gap-2 rounded-full bg-[var(--accent-color)] px-4 py-2 ${
+            className={`flex items-center gap-2 rounded-full bg-(--accent-color) px-4 py-2 ${
               post.slug === 'sunrise-movement'
                 ? 'text-neutral-900'
                 : 'text-white'
