@@ -8,7 +8,8 @@ This file provides guidance to AI coding agents when working with code in this r
 bun dev          # Start dev server
 bun run build    # Production build (also serves as typecheck)
 bun run lint     # ESLint (eslint-config-next)
-bun run format   # Prettier auto-format
+bun run format   # Auto-format with bun fmt (Bun 1.5+)
+bun run check    # Fast typecheck: next typegen, then bun check (Bun 1.5+)
 ```
 
 ## Architecture
@@ -50,4 +51,4 @@ Tailwind CSS with dark mode via `selector` strategy. Custom fonts configured in 
 
 ### Formatting
 
-Prettier with: `semi: false`, `singleQuote: true`.
+`bun fmt`, which reads `.prettierrc`: `semi: false`, `singleQuote: true`.
