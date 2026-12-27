@@ -72,7 +72,7 @@ for (let i = 0; i < uGlyph.data.length; i++) {
   }
 }
 const uLeftPad = (uMinX / uw) * roundelSize
-const uCenterY = (((uMinY + uMaxY + 1) / 2) / uh) * roundelSize
+const uCenterY = ((uMinY + uMaxY + 1) / 2 / uh) * roundelSize
 
 const wordmark = await sharp(lockupPng)
   .extract({
@@ -84,8 +84,7 @@ const wordmark = await sharp(lockupPng)
   .resize({ width: Math.round(SRC.wordmark.w * S) })
   .toBuffer({ resolveWithObject: true })
 
-const lockupWidth =
-  roundelSize + Math.round(SRC.gap * S) + wordmark.info.width
+const lockupWidth = roundelSize + Math.round(SRC.gap * S) + wordmark.info.width
 // Center the visible span (U's left edge → wordmark's right edge), not the
 // invisible roundel box.
 const visibleWidth = lockupWidth - uLeftPad
@@ -94,7 +93,12 @@ const cy = H / 2
 
 const render = (dx, dy) =>
   sharp({
-    create: { width: W, height: H, channels: 4, background: { ...GREEN, alpha: 1 } },
+    create: {
+      width: W,
+      height: H,
+      channels: 4,
+      background: { ...GREEN, alpha: 1 },
+    },
   }).composite([
     // Align the U glyph's vertical center (not the invisible roundel box's)
     // with the wordmark's, so the two visible marks sit on one center line.
@@ -118,7 +122,11 @@ let maxY = -1
 for (let y = 0; y < ph; y++) {
   for (let x = 0; x < pw; x++) {
     const i = (y * pw + x) * pc
-    if (probe.data[i] > 200 && probe.data[i + 1] > 200 && probe.data[i + 2] > 200) {
+    if (
+      probe.data[i] > 200 &&
+      probe.data[i + 1] > 200 &&
+      probe.data[i + 2] > 200
+    ) {
       if (x < minX) minX = x
       if (x > maxX) maxX = x
       if (y < minY) minY = y

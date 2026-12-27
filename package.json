@@ -7,8 +7,9 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "format": "prettier --write .",
-    "lint": "eslint app/"
+    "format": "bun fmt",
+    "lint": "eslint app/",
+    "check": "next typegen && bun check"
   },
   "dependencies": {
     "@types/node": "^26.6.12",
@@ -27,9 +28,7 @@
   },
   "devDependencies": {
     "eslint": "^9.39.5",
-    "eslint-config-next": "^16.5.2",
-    "prettier": "^3.10.3",
-    "prettier-plugin-tailwindcss": "^0.8.1"
+    "eslint-config-next": "^16.5.2"
   },
   "overrides": {
     "@babel/core": "^7.29.6",
