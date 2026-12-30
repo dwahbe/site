@@ -18,7 +18,9 @@ This is a personal portfolio site (dylanwahbe.com) built with **Next.js 16 App R
 
 ### Content System
 
-Portfolio content is split into two MDX directories:
+The homepage and its pages come from `app/portfolio/stories/` (`getStories()`, type `StoryMetadata`). Each MDX file is one object on the homepage: `title`, `summary` (hover text), `when`, `object` (image in `public/objects/`), `order`, and `team: true` for teams. Inside a story, `<Shot />` places a large image, and a bold link on its own line renders as the site link. `app/components/home.tsx` has a temporary Option A/B switch comparing two ways of showing teams.
+
+The two older MDX directories below are no longer shown on the homepage. Only work posts without a story of the same slug (currently `251-visions`) still get a page from them:
 
 - `app/portfolio/work/` — detailed case studies with individual pages (linked internally)
 - `app/portfolio/projects/` — shorter entries that link externally

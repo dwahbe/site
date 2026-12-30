@@ -38,10 +38,8 @@
   color: #fefefe;
 }
 
-@media (prefers-color-scheme: dark) {
-  html {
-    color-scheme: dark;
-  }
+html {
+  color-scheme: light;
 }
 
 html {
@@ -273,5 +271,75 @@ summary::-webkit-details-marker {
       signature-fill 0.25s ease forwards 0.25s;
     animation-delay:
       calc(var(--index) * 0.1s), calc(var(--index) * 0.1s + 0.25s);
+  }
+}
+
+/* Story pages: a narrow column of text with wider images between paragraphs */
+@layer components {
+  .story > * {
+    @apply mx-auto w-full max-w-[560px];
+  }
+
+  .story > * + p,
+  .story > * + ul {
+    @apply mt-[18px];
+  }
+
+  .story > figure {
+    @apply my-12 max-w-[860px];
+  }
+
+  .story > figure[data-small] {
+    @apply max-w-[560px];
+  }
+
+  .story > figure + p {
+    @apply mt-12;
+  }
+
+  /* A link directly under an image belongs to that image */
+  .story > figure:has(+ p > strong:only-child) {
+    @apply mb-4;
+  }
+
+  .story > figure + p:has(> strong:only-child) {
+    @apply mt-4;
+  }
+
+  .story > p:has(> strong:only-child) + p {
+    @apply mt-12;
+  }
+
+  .story a {
+    @apply underline underline-offset-3;
+  }
+
+  .story strong {
+    @apply font-medium;
+  }
+}
+
+::view-transition-group(*) {
+  animation-duration: 0.45s;
+  animation-timing-function: cubic-bezier(0.3, 0.9, 0.3, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .caption {
+    animation: caption-in 0.25s ease-out;
+  }
+
+  @keyframes caption-in {
+    from {
+      opacity: 0;
+    }
   }
 }

@@ -28,6 +28,15 @@ export type ProjectMetadata = BaseMetadata & {
   heroBackground?: string
 }
 
+export type StoryMetadata = {
+  title: string
+  summary: string
+  when: string
+  object: string
+  order: string
+  team?: string
+}
+
 function parseFrontmatter<T>(fileContent: string) {
   let frontmatterRegex = /---\s*([\s\S]*?)\s*---/
   let match = frontmatterRegex.exec(fileContent)
@@ -73,6 +82,12 @@ export function getWorkPosts() {
   return getMDXData<WorkMetadata>(
     path.join(process.cwd(), 'app', 'portfolio', 'work'),
   )
+}
+
+export function getStories() {
+  return getMDXData<StoryMetadata>(
+    path.join(process.cwd(), 'app', 'portfolio', 'stories'),
+  ).sort((a, b) => Number(a.metadata.order) - Number(b.metadata.order))
 }
 
 export function getProjectPosts() {

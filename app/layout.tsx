@@ -2,7 +2,6 @@ import './global.css'
 import type { Metadata } from 'next'
 import { Analytics } from '@vercel/analytics/react'
 import { SpeedInsights } from '@vercel/speed-insights/next'
-import Footer from './components/footer'
 import ScrollToTop from './components/scroll-to-top'
 import { baseUrl } from './sitemap'
 import { Instrument_Sans, Instrument_Serif } from 'next/font/google'
@@ -67,22 +66,19 @@ export default function RootLayout({
     <html
       lang="en"
       className={cx(
-        'bg-[#ffefd2] font-sans text-[#343331] dark:bg-[#1C1B1A] dark:text-white',
+        'bg-white font-sans text-neutral-900',
         sans.variable,
         sans.className,
         serif.variable,
       )}
       suppressHydrationWarning
     >
-      <body className="mx-4 mt-8 max-w-4xl antialiased md:mx-auto md:px-6">
+      <body className="text-lg antialiased">
         <Providers>
           <ScrollToTop />
-          <main className="mt-6 flex min-w-1 flex-auto flex-col px-2 md:mt-12 md:px-0">
-            {children}
-            <Footer />
-            <Analytics />
-            <SpeedInsights />
-          </main>
+          <main>{children}</main>
+          <Analytics />
+          <SpeedInsights />
         </Providers>
       </body>
     </html>

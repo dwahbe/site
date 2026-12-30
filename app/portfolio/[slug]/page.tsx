@@ -1,20 +1,24 @@
 import { notFound } from 'next/navigation'
 import { CustomMDX } from 'app/components/mdx'
-import { formatDate, getWorkPosts } from 'app/portfolio/utils'
+import { getStories, getWorkPosts } from 'app/portfolio/utils'
 import { baseUrl } from 'app/sitemap'
 import ArrowIcon from 'app/components/arrow'
+import AllButton from 'app/components/all-button'
+import Story from 'app/components/story'
+
+function getStory(slug: string) {
+  return getStories().find((story) => story.slug === slug)
+}
 
 export async function generateStaticParams() {
-  let posts = getWorkPosts()
+  let slugs = [...getStories(), ...getWorkPosts()].map((post) => post.slug)
 
-  return posts.map((post) => ({
-    slug: post.slug,
-  }))
+  return [...new Set(slugs)].map((slug) => ({ slug }))
 }
 
 export async function generateMetadata({ params }) {
   const { slug } = await params
-  let post = getWorkPosts().find((post) => post.slug === slug)
+  let post = getStory(slug) ?? getWorkPosts().find((post) => post.slug === slug)
   if (!post) {
     return
   }
@@ -50,6 +54,13 @@ export async function generateMetadata({ params }) {
 
 export default async function Blog({ params }) {
   const { slug } = await params
+  let story = getStory(slug)
+
+  if (story) {
+    return <Story {...story} />
+  }
+
+  // Older work pages without a story yet (251 Visions)
   let post = getWorkPosts().find((post) => post.slug === slug)
 
   if (!post) {
@@ -58,6 +69,7 @@ export default async function Blog({ params }) {
 
   return (
     <section
+      className="mx-auto max-w-4xl px-5 pt-16 pb-38"
       style={{
         // @ts-expect-error custom properties
         '--accent-color': post.metadata.color,
@@ -85,6 +97,7 @@ export default async function Blog({ params }) {
       <article className="prose">
         <CustomMDX source={post.content} />
       </article>
+      <AllButton />
     </section>
   )
 }
